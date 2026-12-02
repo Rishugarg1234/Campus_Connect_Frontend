@@ -70,8 +70,10 @@ export default function Home() {
 
   return (
     <main className='container'>
-      <h1>CampusConnect</h1>
-      <p className='muted'>Discover and RSVP to campus events</p>
+      <div className='page-header'>
+        <h1><span className='gradient-text'>CampusConnect</span> Events</h1>
+        <p className='muted'>Discover, explore, and RSVP to upcoming campus events</p>
+      </div>
 
       <section className='stats'>
         <StatCard label='Total events' value={events.length} />
@@ -82,12 +84,12 @@ export default function Home() {
       <section className='controls'>
         <input
           type='text'
-          placeholder='Search events...'
+          placeholder='Search events by title...'
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           aria-label='Search events'
         />
-        <div>
+        <div className='chips'>
           {categories.map((c) => (
             <button
               key={c}

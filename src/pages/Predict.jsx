@@ -70,11 +70,13 @@ export default function Predict() {
 
   return (
     <main className='container'>
-      <h1>Placement Predictor</h1>
-      <p className='muted'>
-        Demo only. The model is trained on made-up data. Never use a model like this
-        to make real decisions about people.
-      </p>
+      <div className='page-header'>
+        <h1><span className='gradient-text'>Placement</span> Predictor</h1>
+        <p className='muted'>
+          Demo only. The model is trained on made-up data. Never use a model like this
+          to make real decisions about people.
+        </p>
+      </div>
 
 
       <form className='form' onSubmit={handleSubmit}>

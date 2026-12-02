@@ -33,7 +33,10 @@ export default function CreateEvent() {
 
   return (
     <main className='container'>
-      <h1>Create Event</h1>
+      <div className='page-header'>
+        <h1><span className='gradient-text'>Create</span> Event</h1>
+        <p className='muted'>Publish a new campus event for students to discover and RSVP</p>
+      </div>
       <form className='form' onSubmit={handleSubmit}>
         <label>Title
           <input name='title' value={form.title} onChange={handleChange} />

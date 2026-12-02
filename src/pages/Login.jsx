@@ -24,19 +24,42 @@ export default function Login() {
   }
 
   return (
-    <main className='container'>
-      <h1>Login</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
-        <p>New here? <Link to='/register'>Create an account</Link></p>
-      </form>
+    <main className='auth-wrapper'>
+      <section className='auth-card'>
+        <div className='auth-header'>
+          <div className='auth-icon'>CC</div>
+          <h1>Welcome back</h1>
+          <p className='muted'>Sign in to manage your campus RSVPs and events</p>
+        </div>
+
+        <form className='form' onSubmit={handleSubmit}>
+          <label>
+            Email address
+            <input
+              type='email'
+              placeholder='you@campus.edu'
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type='password'
+              placeholder='Enter your password'
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <button type='submit' disabled={saving}>
+            {saving ? 'Logging in...' : 'Login'}
+          </button>
+          <p className='auth-footer'>
+            New here? <Link to='/register'>Create an account</Link>
+          </p>
+        </form>
+      </section>
     </main>
   );
 }

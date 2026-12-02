@@ -25,22 +25,50 @@ export default function Register() {
   }
 
   return (
-    <main className='container'>
-      <h1>Create account</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Name
-          <input value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password (at least 8 characters)
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
-        <p>Already have an account? <Link to='/login'>Login</Link></p>
-      </form>
+    <main className='auth-wrapper'>
+      <section className='auth-card'>
+        <div className='auth-header'>
+          <div className='auth-icon'>+</div>
+          <h1>Create account</h1>
+          <p className='muted'>Join CampusConnect to discover and RSVP to events</p>
+        </div>
+
+        <form className='form' onSubmit={handleSubmit}>
+          <label>
+            Full name
+            <input
+              placeholder='Alex Rivera'
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              type='email'
+              placeholder='you@campus.edu'
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+          <label>
+            Password (at least 8 characters)
+            <input
+              type='password'
+              placeholder='Minimum 8 characters'
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <button type='submit' disabled={saving}>
+            {saving ? 'Creating...' : 'Create account'}
+          </button>
+          <p className='auth-footer'>
+            Already have an account? <Link to='/login'>Login</Link>
+          </p>
+        </form>
+      </section>
     </main>
   );
 }
