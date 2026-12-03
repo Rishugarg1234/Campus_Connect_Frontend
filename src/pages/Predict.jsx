@@ -23,8 +23,7 @@ export default function Predict() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
-
+  
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
